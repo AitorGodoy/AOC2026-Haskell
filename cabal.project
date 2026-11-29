@@ -1,0 +1,5 @@
+packages: .
+
+-- Keep normal edit/run cycles fast. Benchmark mode is enabled explicitly with
+-- `-fbenchmark`, which applies -O2 in the .cabal file.
+optimization: 0

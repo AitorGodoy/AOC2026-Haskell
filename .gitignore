@@ -1,0 +1,15 @@
+dist-newstyle/
+.ghc.environment.*
+
+# Advent of Code inputs are personal to your account.
+inputs/*.txt
+!inputs/.gitkeep
+
+# Local benchmark history / last measured values.
+.aoc/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+*~

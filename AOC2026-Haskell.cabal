@@ -1,0 +1,68 @@
+cabal-version:      3.8
+name:               AOC2026-Haskell
+version:            0.1.0.0
+synopsis:           Advent of Code 2026 in Haskell
+build-type:         Simple
+
+flag benchmark
+  description: Build the runner with benchmark optimizations enabled
+  default:     False
+  manual:      True
+
+common warnings
+  ghc-options:
+      -Wall
+      -Wcompat
+      -Widentities
+      -Wincomplete-record-updates
+      -Wincomplete-uni-patterns
+      -Wmissing-export-lists
+      -Wmissing-home-modules
+      -Wpartial-fields
+      -Wredundant-constraints
+
+library
+  import:             warnings
+  hs-source-dirs:     src
+  exposed-modules:
+      AOC.Day
+      AOC.Registry
+      AOC.Runner
+      AOC.Days.Day01
+      AOC.Days.Day02
+      AOC.Days.Day03
+      AOC.Days.Day04
+      AOC.Days.Day05
+      AOC.Days.Day06
+      AOC.Days.Day07
+      AOC.Days.Day08
+      AOC.Days.Day09
+      AOC.Days.Day10
+      AOC.Days.Day11
+      AOC.Days.Day12
+  build-depends:
+      base >=4.20 && <4.23,
+      deepseq,
+      directory
+  default-language:   GHC2024
+
+  if flag(benchmark)
+    ghc-options: -O2
+    cpp-options: -DBENCHMARK_BUILD
+  else
+    ghc-options: -O0
+
+executable AOC2026-Haskell
+  import:             warnings
+  hs-source-dirs:     app
+  main-is:            Main.hs
+  build-depends:
+      base >=4.20 && <4.23,
+      AOC2026-Haskell
+  default-language:   GHC2024
+
+  if flag(benchmark)
+    ghc-options: -O2 -threaded -rtsopts
+    cpp-options: -DBENCHMARK_BUILD
+  else
+    ghc-options: -O0 -threaded -rtsopts
