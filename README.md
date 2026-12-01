@@ -13,7 +13,7 @@
 
 | Day | Part 1 | Part 2 | Time |
 | ---: | :----: | :----: | -------------: |
-| 01 | ☆ | ☆ | — |
+ | [01 : Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | 1.85 ms |
 | 02 | ☆ | ☆ | — |
 | 03 | ☆ | ☆ | — |
 | 04 | ☆ | ☆ | — |
@@ -25,9 +25,6 @@
 | 10 | ☆ | ☆ | — |
 | 11 | ☆ | ☆ | — |
 | 12 | ☆ | ☆ | — |
-
-> `☆` unsolved · `⭐` solved · timing = latest optimized full-run mean  
-> Timing covers the complete `solve input` call, including any parsing done by the day.
 
 ---
 
@@ -109,20 +106,36 @@ day,run1,run2,run3,run4,run5,run6,run7,run8,run9,run10
 
 ## 📑 Summary 📑
 
-### Day 1 — TBD
+### Day 1 — Dusty Shed
 <details>
 <summary>Show Day 1</summary>
 
-**Status:** ☆☆
+**Status:** ⭐⭐
 
-**Puzzle:** *TBD*
+**Puzzle:** [Dusty Shed](https://adventofcode.com/2026/day/1)
 
 **Approach:**  
-*Waiting for December 1st... 🎄*
+Use a Map to store all the times each value has been repeated, then use foldl in the assoc list to get all the 3 max values and multiply them. Part 2 is really similar.
 
-**Notes:**
-- TBD
-- TBD
+```haskell
+part1y2 :: Input -> (Int, Int)
+part1y2 input = (sol1, sol2)
+  where sol1 = mult3 $ foldr max3 ((0,0),(0,0),(0,0)) countList
+        sol2 = mult3 $ foldr min3 ((0,20),(0,20),(0,20)) countList
+        countList = Map.assocs $ Map.fromListWith (+) (map (\x -> (x, 1)) input)
+        max3 (j, jn) ((x, xn), (y, yn), (z, zn))
+          | jn < zn =   ((x, xn), (y, yn), (z, zn))
+          | jn < yn =   ((x, xn), (y, yn), (j, jn))
+          | jn < xn =   ((x, xn), (j, jn), (y, yn))
+          | otherwise = ((j, jn), (x, xn), (y, yn))
+        min3 (j, jn) ((x, xn), (y, yn), (z, zn))
+          | jn > xn =   ((x, xn), (y, yn), (z, zn))
+          | jn > yn =   ((j, jn), (y, yn), (z, zn))
+          | jn > zn =   ((y, yn), (j, jn), (z, zn))
+          | otherwise = ((y, yn), (z, zn), (j, jn))
+        mult3 :: ((Int, Int), (Int, Int), (Int, Int)) -> Int
+        mult3 ((x, _), (y, _), (z, _)) = x*y*z
+```
 
 </details>
 

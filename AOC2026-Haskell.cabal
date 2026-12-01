@@ -43,7 +43,8 @@ library
   build-depends:
       base >=4.20 && <4.23,
       deepseq,
-      directory
+      directory,
+      containers
   default-language:   GHC2024
 
   if flag(benchmark)
