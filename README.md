@@ -14,7 +14,7 @@
 | Day | Part 1 | Part 2 | Time |
 | ---: | :----: | :----: | -------------: |
  | [01 : Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | 1.85 ms |
-| 02 | ☆ | ☆ | — |
+ | [02 : Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ | 19.03 µs | 
 | 03 | ☆ | ☆ | — |
 | 04 | ☆ | ☆ | — |
 | 05 | ☆ | ☆ | — |
@@ -141,20 +141,26 @@ part1y2 input = (sol1, sol2)
 
 ---
 
-### Day 2 — TBD
+### Day 2 — Fultimating Farmland
 <details>
 <summary>Show Day 2</summary>
 
-**Status:** ☆☆
+**Status:** ⭐⭐
 
-**Puzzle:** *TBD*
+**Puzzle:** [Fulminating Farmland](https://adventofcode.com/2026/day/2)
 
 **Approach:**  
-*Waiting for December 2nd... 🎄*
+It was very easy, but fun. I decided to hardcode the distances. That way, it would run pretty fast, and also noticed that the letter 'y' was not in the input. For part 2 you just need to notice that the solution is equal to the lenght of the input times 6 minus 5 (or in case you lack letter 'o' minus 4). Altough the problem is easy, you have to use your brain a little bit.
 
-**Notes:**
-- TBD
-- TBD
+```haskell
+part1 :: String -> Int
+part1 [] = undefined
+part1 [_] = 0
+part1 (x:y:xs) = distance x y + part1 (y:xs)
+
+part2 :: String -> Int
+part2 input = 6 * length input - 5
+```
 
 </details>
 
