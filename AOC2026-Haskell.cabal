@@ -28,6 +28,7 @@ library
       AOC.Day
       AOC.Registry
       AOC.Runner
+      AOC.Utils
       AOC.Days.Day01
       AOC.Days.Day02
       AOC.Days.Day03

@@ -15,7 +15,7 @@
 | ---: | :----: | :----: | -------------: |
  | [01 : Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | 1.85 ms |
  | [02 : Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ | 19.03 µs | 
-| 03 | ☆ | ☆ | — |
+ | [03 : Foggy Forest](https://adventofcode.com/2026/day/3) | ⭐ | ⭐ | 31.28 ms | 
 | 04 | ☆ | ☆ | — |
 | 05 | ☆ | ☆ | — |
 | 06 | ☆ | ☆ | — |
@@ -166,20 +166,51 @@ part2 input = 6 * length input - 5
 
 ---
 
-### Day 3 — TBD
+### Day 3 — Foggy Forest
 <details>
 <summary>Show Day 3</summary>
 
 **Status:** ☆☆
 
-**Puzzle:** *TBD*
+**Puzzle:** [Foggy Forest](https://adventofcode.com/2026/day/3)
 
 **Approach:**  
-*Waiting for December 3rd... 🎄*
+This one suddenly amped the difficulty. I decided to store the '#' values in a Set cause I was smelling part2 from a mile away (and I was correct). The idea behind part2 is checking for each index all the index to the right and bottom to see if there is an square, and just filter and sum to get all the "vertical squares":
 
-**Notes:**
-- TBD
-- TBD
+```haskell
+parse :: String -> Input
+parse inputS = Input { grid = parseAux 0 0 inputS, width, height }
+  where parseAux :: Int -> Int -> String -> Set (Int, Int)
+        parseAux i j (x:xs)
+          | x == '\n' = parseAux (i+1) 0 xs
+          | x == '.'  = parseAux i (j+1) xs
+          | otherwise = Set.insert (i,j) $ parseAux i (j+1) xs -- x == '#'
+        parseAux _ _ [] = Set.empty
+        width = length $ head $ lines inputS
+        height = length $ lines inputS
+
+part1 :: Input -> Int
+part1 input = sum $ map squares $ Set.toList input.grid
+  where squares :: (Int, Int) -> Int
+        squares (i,j) = length $ filter id [squareThis i j (i+k) (j+k) | k <- [1..input.width-max i j-1]]
+        squareThis i j i' j' = Set.member (i, j')  input.grid && 
+                               Set.member (i', j)  input.grid && 
+                               Set.member (i', j') input.grid
+```
+
+Then, for part2 I make a list of all the pairs in the Set, and the filter them to only get pairs where the first coordinate is on top and to the right of the second coordinate. Then I check for each of these pairs if the rest of the square (calculating the coordinates analitically) is in the grid. That way we avoid duplicate squares.
+
+```haskell
+part2 :: Input -> Int
+part2 input = length $ filter squares $ (filter validate) . pairs $ Set.toList input.grid
+  where validate :: ((Int, Int), (Int, Int)) -> Bool
+        validate ((i,j), (i',j')) = i < i' && j > j'
+        squares ((i,j), (i',j')) = let di = i - i'
+                                       dj = j - j'
+                                   in 
+                                   Set.member (i' + dj, j' - di) input.grid &&
+                                   Set.member (i + dj, j - di)   input.grid
+```
 
 </details>
 
