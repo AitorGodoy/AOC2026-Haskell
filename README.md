@@ -14,9 +14,9 @@
 | Day | Part 1 | Part 2 | Time |
 | ---: | :----: | :----: | -------------: |
  | [01 : Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | 1.85 ms |
- | [02 : Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ | 19.03 µs | 
- | [03 : Foggy Forest](https://adventofcode.com/2026/day/3) | ⭐ | ⭐ | 31.28 ms | 
-| 04 | ☆ | ☆ | — |
+ | [02 : Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ | 19.03 µs |
+ | [03 : Foggy Forest](https://adventofcode.com/2026/day/3) | ⭐ | ⭐ | 31.28 ms |
+| [Day 4: Perilous Pier](https://adventofcode.com/2026/day/4) | ⭐ | ⭐ | 13.22 ms |
 | 05 | ☆ | ☆ | — |
 | 06 | ☆ | ☆ | — |
 | 07 | ☆ | ☆ | — |
@@ -216,20 +216,39 @@ part2 input = length $ filter squares $ (filter validate) . pairs $ Set.toList i
 
 ---
 
-### Day 4 — TBD
+### Day 4 — Perilous Pier
 <details>
 <summary>Show Day 4</summary>
 
-**Status:** ☆☆
+**Status:** ⭐⭐
 
-**Puzzle:** *TBD*
+**Puzzle:** [Perilous Pier](https://adventofcode.com/2026/day/4)
 
 **Approach:**  
-*Waiting for December 4th... 🎄*
+So this one I didn't super optimize, but it runs pretty quick. The idea is to compare each posible smaller string with the bigger one but looping. The characters need to be the same unless:
 
-**Notes:**
-- TBD
-- TBD
+- There is a '?' in the print barcode. If it compares with another letter, we instantiate that '?' as the letter.
+
+- If there is a '?' in the barcode. We just ignore it and assume the code is correct.
+
+For part2 I used the same function, it was surprinsingly fast as I used an inmutable vector... but it worked
+
+```haskell
+part1y2 :: Input -> (Int, Int)
+part1y2 input = (sum $ map getMinCode input, getMinCode $ concat input)
+  where getMinCode barCode = getMinCodeAux 1 barCode
+        getMinCodeAux num barCode = if printCode 0 (V.fromList $ take num barCode) barCode then num else getMinCodeAux (num+1) barCode
+
+printCode :: Int -> V.Vector Char -> String -> Bool
+printCode _ _ [] = True
+printCode n pr (x:xs)
+  | x == '?' || act == x = printCode (n + 1) pr xs
+  | act == '?'           = printCode (n + 1) (pr V.// [(num, x)]) xs
+  | otherwise            = False
+  where
+    num = mod n (V.length pr)
+    act = pr V.! num
+```
 
 </details>
 

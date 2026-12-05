@@ -45,7 +45,8 @@ library
       base >=4.20 && <4.23,
       deepseq,
       directory,
-      containers
+      containers,
+      vector
   default-language:   GHC2024
 
   if flag(benchmark)
